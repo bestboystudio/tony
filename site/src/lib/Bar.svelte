@@ -1,7 +1,6 @@
 <script lang="ts">
 	import Icon from '#lib/Icon.svelte';
 	import type { TransitionConfig } from 'svelte/transition';
-	import Arrow from '#lib/Arrow.svelte';
 	import {
 		APPS,
 		BESTBOY_URL,
@@ -217,23 +216,6 @@
 				</div>
 			{/each}
 		</div>
-		{#if menu.strip}
-			<p class="strip">
-				<span>
-					<b>{menu.strip.lead}</b>
-					{menu.strip.text}
-				</span>
-				<a
-					href={menu.strip.link.href}
-					data-sveltekit-reload
-					onclick={close}
-					onkeydown={(event) => linkKey(menu.id, event)}
-				>
-					{menu.strip.link.title}
-					<Arrow class="ahead" />
-				</a>
-			</p>
-		{/if}
 	</div>
 {/snippet}
 
@@ -714,38 +696,6 @@
 		text-wrap: pretty;
 	}
 
-	.strip {
-		display: flex;
-		align-items: center;
-		justify-content: space-between;
-		gap: 24px;
-		padding: 12px 12px 6px 14px;
-		color: var(--fg-muted);
-		font-size: 13px;
-		line-height: 20px;
-	}
-
-	.strip b {
-		margin-right: 4px;
-		color: var(--fg-default);
-		font-weight: 500;
-	}
-
-	.strip a {
-		display: inline-flex;
-		align-items: center;
-		gap: 6px;
-		color: var(--fg-secondary);
-		font-weight: 500;
-		text-decoration: none;
-		white-space: nowrap;
-	}
-
-	.strip :global(.ahead) {
-		width: 11px;
-		height: 11px;
-	}
-
 	.burger {
 		display: none;
 		place-items: center;
@@ -882,14 +832,6 @@
 		.item.plain:hover .item-title {
 			color: var(--fg-default);
 		}
-
-		.strip a:hover {
-			color: var(--fg-default);
-		}
-
-		.strip a:hover :global(.ahead) {
-			translate: 2px 0;
-		}
 	}
 
 	@media (max-width: 1023px) {
@@ -923,11 +865,6 @@
 
 		.pane.apps .column {
 			flex: 1;
-		}
-
-		.pane.apps .strip {
-			flex-wrap: wrap;
-			gap: 4px 24px;
 		}
 	}
 

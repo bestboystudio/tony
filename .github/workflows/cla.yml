@@ -19,7 +19,7 @@ jobs:
   # The main ruleset requires this job's check by its id, cla: a new id or a name blocks every pull request until the ruleset follows.
   cla:
     # pull_request_target runs with write access, so nothing here checks out or runs the pull request's code.
-    # The action fails a pull request whose opener wrote none of its commits, and malini-agent[bot] writes every commit in the ones szymeo opens:
+    # The action fails a pull request whose opener wrote none of its commits, and an agent bot writes every commit in the ones szymeo opens:
     # those skip the job, and a job skipped by if: still passes a required check.
     if: >-
       (github.event.pull_request.user.login || github.event.issue.user.login) != 'szymeo' &&

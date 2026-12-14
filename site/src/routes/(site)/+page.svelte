@@ -22,7 +22,6 @@
 		GITHUB_URL,
 		GRIP_URL,
 		ICONS,
-		MALINI_URL,
 		SITE_DESCRIPTION,
 		SITE_ORIGIN,
 		SITE_URL,
@@ -279,13 +278,6 @@
 			href: doc('ai-agents'),
 			icon: ICONS.tony,
 		},
-		{
-			name: 'Malini',
-			verb: 'Ship it',
-			body: 'Many Claude Code agents side by side, each in its own git worktree, and a merged pull request each.',
-			href: MALINI_URL,
-			icon: ICONS.malini,
-		},
 	];
 </script>
 
@@ -372,7 +364,7 @@
 	href={doc('ai-agents')}
 	linkLabel="Prompting AI agents"
 	checks={[
-		'Works in Terminal, VS Code, Malini, and any chat box',
+		'Works in Terminal, VS Code, and any chat box',
 		'Double-tap your key to talk hands-free',
 		'Esc cancels, and nothing is typed',
 	]}
@@ -567,12 +559,12 @@
 <SectionHeading
 	id="family"
 	beat={beat('family', 'Bestboy')}
-	title="Show it with Grip. Say it with Tony."
-	quiet="Ship it with Malini."
-	description="Three free, open source Mac apps from Bestboy, for the way you build with agents."
+	title="Show it with Grip."
+	quiet="Say it with Tony."
+	description="Two free, open source Mac apps from Bestboy, for the way you build with agents."
 >
 	{#snippet after()}
-		<ul class="cells">
+		<ul class="cells two">
 			{#each family as app (app.name)}
 				<li class="rise">
 					<img class="app-icon" src={app.icon} width="32" height="32" alt="" loading="lazy" />
@@ -799,7 +791,7 @@
 		text-align: right;
 	}
 
-	/* Cells: three across, or four, split by hairlines from rail to rail. */
+	/* Cells: three across, or two, or four, split by hairlines from rail to rail. */
 
 	.cells {
 		display: grid;
@@ -818,6 +810,10 @@
 
 	.cells li + li {
 		border-left: 1px solid var(--frame);
+	}
+
+	.two {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 
 	.four {

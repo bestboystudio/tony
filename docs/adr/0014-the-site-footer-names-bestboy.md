@@ -35,7 +35,7 @@ What 0011 decided about trademarks, the CLA, and `NOTICE` still holds, and this 
 - The ruleset names the check by the job's id, so renaming the job blocks every pull request until the ruleset follows.
 - The fork's owner keeps it for their own use and offers no support, so a new pin needs its changelog and diff read first: the action runs with a write token.
   A GitHub change that breaks it may get no fix; the fallback is our own fork of it or the hosted CLA Assistant.
-- The fork fails a pull request whose opener wrote none of its commits, and `malini-agent[bot]` writes every commit in the pull requests `szymeo` opens, so the job skips those, and a pull request `szymeo` opens with someone else's commits goes unchecked.
+- The fork fails a pull request whose opener wrote none of its commits, and an agent bot writes every commit in the pull requests `szymeo` opens, so the job skips those, and a pull request `szymeo` opens with someone else's commits goes unchecked.
 - The fork asks every `Co-authored-by:` identity to sign, and an AI agent cannot sign a contract, so a new agent's trailer fails the check until its identity joins the allowlist.
 - A new dependency or model adds a section to `NOTICE` and a credit to About.
   `scripts/notice.test.ts` fails when About and `NOTICE` credit different components, when a pin in `Package.resolved` is missing from `NOTICE`, when a license notice loses the copyright line, or when the site's footer loses the Bestboy line.

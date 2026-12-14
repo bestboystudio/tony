@@ -113,7 +113,7 @@ Ported from Grip, where each piece is proven.
 
 `site/` leads with talking to AI agents (Claude Code, Codex, any chat box), Tony's edge, and ranks it for free, private, offline dictation for Mac.
 
-- The site looks like bestboy.dev and Malini's site: it follows Bestboy's design (`docs/design.md` in `bestboyhq/platform`), whose tokens, bar, footer, and components it copies from Malini's `apps/site` (ADR 0012).
+- The site looks like bestboy.dev and Grip's site: it follows Bestboy's design (`docs/design.md` in `bestboyhq/platform`), its tokens, bar, footer, and components (ADR 0012).
   A change to the look lands in `docs/design.md` first.
 - A user-visible feature change updates `site/content` in the same pull request, and the home page (`site/src/routes/(site)/+page.svelte`, its hero in `site/src/lib/Hero.svelte`) where it names the feature.
 - Every page shares one Open Graph image, a render of the hero by `pnpm og`, never drawn or patched by hand: a pull request that changes what the hero shows renders it again, and the tests fail until it does (ADR 0012).
@@ -121,7 +121,7 @@ Ported from Grip, where each piece is proven.
 - Each docs page has its own title, description, and H1, and links to the pages around it.
 - The site counts its page views and download clicks through Logdash, first-party under `/tony/_ld/` (ADR 0015): a new site event starts with `tony_web_`, holds no personal data, and gets its own ADR.
 - A pull request that changes only the site is titled `docs:`, so it ships no app release.
-- Every merge to `main` deploys the site, `docs:` ones included: the `site` job in `.github/workflows/ci.yml` runs `npx wrangler@4 deploy` with the `CLOUDFLARE_API_TOKEN` secret (the same value as Malini's).
+- Every merge to `main` deploys the site, `docs:` ones included: the `site` job in `.github/workflows/ci.yml` runs `npx wrangler@4 deploy` with the `CLOUDFLARE_API_TOKEN` secret.
 
 ## Decisions
 
