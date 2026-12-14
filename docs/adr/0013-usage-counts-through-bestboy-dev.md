@@ -5,7 +5,7 @@ Status: superseded by 0016
 ## Context
 
 ADR 0001 kept Tony free of telemetry, so its owner cannot tell whether people use Tony, or how much, day by day.
-He decided to count usage, on by default, like Grip and Malini, the other Bestboy apps.
+He decided to count usage, on by default, like Grip, its sibling Bestboy app.
 The legal basis is legitimate interest: Tony says that it shares usage stats, and a switch in Settings is the way to object.
 A page of its own to say so, as Grip first had, is far too big for it.
 The Bestboy platform relays app events to Logdash at `POST https://bestboy.dev/api/events`, with no auth, so an app talks only to bestboy.dev and holds no key.

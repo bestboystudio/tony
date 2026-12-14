@@ -8,7 +8,6 @@ export const SITE_DESCRIPTION =
 export const DOWNLOAD_URL = 'https://bestboy.dev/download/tony';
 export const GITHUB_URL = 'https://github.com/bestboyhq/tony';
 export const BESTBOY_URL = 'https://bestboy.dev';
-export const MALINI_URL = 'https://bestboy.dev/malini';
 export const GRIP_URL = 'https://bestboy.dev/grip';
 
 export const HOME = resolve('/(site)').replace(/\/$/u, '');
@@ -31,7 +30,6 @@ export type Menu = Readonly<{
 	id: string;
 	title: string;
 	columns: readonly Readonly<{ label?: string; plain?: boolean; links: readonly Link[] }>[];
-	strip?: Readonly<{ lead: string; text: string; link: Link }>;
 }>;
 
 export const isExternal = (link: Link): boolean => link.href.startsWith('http');
@@ -48,7 +46,6 @@ const ISSUES: Link = { title: 'Issues', href: `${GITHUB_URL}/issues` };
 export const ICONS = {
 	bestboy: asset('icons/bestboy.webp'),
 	tony: asset('icons/tony.webp'),
-	malini: asset('icons/malini.webp'),
 	grip: asset('icons/grip.webp'),
 } as const;
 
@@ -68,13 +65,6 @@ export const APPS: Menu = {
 					current: true,
 				},
 				{
-					title: 'Malini',
-					tag: 'Build it',
-					href: MALINI_URL,
-					icon: ICONS.malini,
-					line: 'Ship and automate them.',
-				},
-				{
 					title: 'Grip',
 					tag: 'Share it',
 					href: GRIP_URL,
@@ -84,11 +74,6 @@ export const APPS: Menu = {
 			],
 		},
 	],
-	strip: {
-		lead: 'The suite',
-		text: 'Use one, or all three together',
-		link: { title: 'How they fit', href: `${BESTBOY_URL}/#turn` },
-	},
 };
 
 // The bar's menus, as Bestboy's design lays out an app's site (`docs/design.md` in bestboyhq/platform, "The bar"):

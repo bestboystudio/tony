@@ -35,7 +35,7 @@ The native macOS app around everything else.
 - Usage stats (ADR 0017): `Usage.count` sends one event at a time to bestboy.dev's relay, which passes it to Logdash, so Tony holds no key.
   Counts, flags, and Tony's own names only: never what was said or typed, which app, the user's words, a device's name, or a path.
   A count never waits: a failed or slow call is dropped, so it never delays a dictation.
-  `Usage.journey` sends Malini's journey markers (`tony_first_open`, `tony_setup_<step>`, `tony_setup_finished`, `tony_first_dictation`, `tony_returned_week_1`, `tony_returned_month_1`) and `tony_day`, each once: stored as sent only after the relay answers OK, retried at the next launch or dictation.
+  `Usage.journey` sends the journey markers (`tony_first_open`, `tony_setup_<step>`, `tony_setup_finished`, `tony_first_dictation`, `tony_returned_week_1`, `tony_returned_month_1`) and `tony_day`, each once: stored as sent only after the relay answers OK, retried at the next launch or dictation.
   Every call but `tony_stats_off` carries `install`, a random lowercase UUID made once per install (`Usage.install`), so the dashboard counts the days each install is used; there is no `tony_month`.
   Journey markers go only for a fresh install, one whose preferences were empty at launch; a new onboarding step needs nothing more, since `tony_setup_<step>` takes the step's name.
   On until the user turns it off in Settings (Share usage stats); `Usage.share` sends one last `tony_stats_off` before the switch flips and deletes the install ID, and turning it back on sends nothing extra, asks nothing, and starts a new ID; `DO_NOT_TRACK` turns counts off too.

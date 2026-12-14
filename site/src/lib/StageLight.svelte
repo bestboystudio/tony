@@ -1,4 +1,4 @@
-<!-- The light on a feature's stage, ported from Malini's site (`apps/site/src/lib/stage`): a spot rising from a bottom
+<!-- The light on a feature's stage, ported from a sibling Bestboy site: a spot rising from a bottom
      corner, a floor that brightens toward it, and the window's shadow. CSS gradients and a big box-shadow step through
      8-bit tones in visible rings; WebGL works in floats and dithers, so the light and the shadow run smooth. One WebGL
      context draws every stage, each copied into its own 2D canvas. Until it draws, or without WebGL, a CSS version

@@ -149,7 +149,7 @@ private struct Pill: View {
 
 /// What Tony hears while the user speaks: Parakeet's latest draft, a sentence on its last five lines.
 /// Each word is a view of its own, so when a draft changes, one spring moves the card, the lines, and every word to its
-/// new place on its line. A new word fades in and unblurs like the text Malini streams, a beat after the one before it; a word the
+/// new place on its line. A new word fades in and unblurs like streamed text, a beat after the one before it; a word the
 /// draft drops, or wraps onto another line, blurs out where it was; the word being said stays dim until the next draft
 /// keeps it.
 struct Caption: View {
@@ -315,7 +315,7 @@ struct Caption: View {
 }
 
 /// A caption's word as it arrives: from clear, blurred and a little low to sharp in place over half a second on
-/// Malini's curve, at half strength while it is the word being said. With Reduce Motion it only fades.
+/// an expo-out curve, at half strength while it is the word being said. With Reduce Motion it only fades.
 private struct Reveal: ViewModifier {
     let word: Caption.Word
     let now: Double
@@ -329,7 +329,7 @@ private struct Reveal: ViewModifier {
             .offset(y: reduceMotion ? 0 : 4 * (1 - shown))
     }
 
-    /// Expo out, Malini's curve for streamed text (cubic-bezier(0.16, 1, 0.3, 1)), over 0...1.
+    /// Expo out, the curve for streamed text (cubic-bezier(0.16, 1, 0.3, 1)), over 0...1.
     private static func ease(_ t: Double) -> Double { t <= 0 ? 0 : t >= 1 ? 1 : 1 - pow(2, -10 * t) }
 }
 

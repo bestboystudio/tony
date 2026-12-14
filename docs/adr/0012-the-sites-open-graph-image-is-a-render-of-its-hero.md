@@ -5,9 +5,9 @@ Status: accepted
 ## Context
 
 ADR 0009 gave every page of the site the 1200x630 `site/static/og.png`, which was composed by hand at launch, and nothing rendered it again when the hero changed.
-Malini's Open Graph image went stale exactly that way: its headline changed, and its image kept the old one.
+A sibling site's Open Graph image went stale exactly that way: its headline changed, and its image kept the old one.
 Facebook, X, LinkedIn, and Slack cache an image by its URL, so even a new image at the old URL keeps showing the old one.
-Every Bestboy site now follows one rule for the image (bestboy.dev, Tony, Grip, Malini): the page's hero cropped to 1200x630, rendered from the hero's own components, guarded by a test, at a URL that changes with its content.
+Every Bestboy site now follows one rule for the image (bestboy.dev, Tony, Grip): the page's hero cropped to 1200x630, rendered from the hero's own components, guarded by a test, at a URL that changes with its content.
 The site ships one script and one stylesheet for all its pages (`output.bundleStrategy: 'single'` in `site/vite.config.ts`), so a hash of what the image's page loads would change with every page, not only with the hero.
 The repository has no browser, and the rule prefers a browser already at hand over a new dependency.
 
@@ -15,7 +15,7 @@ The repository has no browser, and the rule prefers a browser already at hand ov
 
 Still from ADR 0009:
 
-- `site/` is a SvelteKit 3 site, prerendered with `@sveltejs/adapter-static` under the base path `/tony`, ported from Malini's `apps/site`.
+- `site/` is a SvelteKit 3 site, prerendered with `@sveltejs/adapter-static` under the base path `/tony`, ported from a sibling Bestboy site.
   It has its own `package.json` and `pnpm-lock.yaml`, and pnpm resolves only versions at least 48 hours old (`site/pnpm-workspace.yaml`).
 - The docs are markdown in `site/content/`, one page per topic people search for.
   Every page is also served as markdown at its URL plus `.md`, and listed in `llms.txt`, `llms-full.txt`, and `sitemap.xml`.
@@ -24,7 +24,7 @@ Still from ADR 0009:
   It deploys with `npx wrangler@4 deploy` from `site/`.
 - The site loads nothing from another origin and sets no cookies: no analytics, and its fonts, Inter and JetBrains Mono (both OFL-1.1), are served from `/tony/_app/` like the rest of the build.
   The theme switch keeps the reader's choice in `localStorage`, on their own device.
-- The site follows Bestboy's design: its tokens, frame, bar, footer, theme switch, and components are copied from Malini's site, which implements it, and its beats use the shapes `docs/design.md` names.
+- The site follows Bestboy's design: its tokens, frame, bar, footer, theme switch, and components are copied from a sibling Bestboy site, which implements it, and its beats use the shapes `docs/design.md` names.
 - Every fact on the site comes from the README or the code, and the site names no competing product.
 
 New:

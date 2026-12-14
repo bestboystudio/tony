@@ -9,7 +9,7 @@ Key up was already fast: their last 100 dictations landed 88 ms after key up (me
 What they felt was the time while they speak, when Tony showed only the mic level.
 The streaming models FluidAudio ships answer with about 320 ms of lag, but they are English only or have no Polish.
 Typing each word into the field as it is heard would break the one ⌘Z that undoes a dictation and the copy of it on the clipboard (ADR 0007).
-Of two prototypes, the words in the pill or a caption above it, the user chose the caption, with text that arrives like the text Malini streams, "so it feels like magic and super smooth".
+Of two prototypes, the words in the pill or a caption above it, the user chose the caption, with text that arrives like streamed text, "so it feels like magic and super smooth".
 
 ## Decision
 
@@ -22,7 +22,7 @@ Of two prototypes, the words in the pill or a caption above it, the user chose t
   - Each word is a view of its own, named by the time it arrived, so a word the next draft keeps stays where it is.
   - Each draft moves the card and every word in one transaction, `.smooth(duration: 0.5)`, long enough to run into the next draft.
   - A new word arrives 0.1 s after its draft (`Caption.lead`), once the card has made room, each a beat after the one before it (at most 60 ms, a burst within 0.4 s).
-    It fades in from blurred and 4 pt low over 0.5 s on Malini's expo-out curve.
+    It fades in from blurred and 4 pt low over 0.5 s on an expo-out curve.
   - The word being said is at half strength, without the period Parakeet ends each draft with, until a draft keeps it.
   - A word the draft drops blurs out where it was in 0.2 s.
   - `Caption.lines` breaks the lines in the view, and a line's index names it, so a word that wraps onto another line crossfades instead of flying across the card.

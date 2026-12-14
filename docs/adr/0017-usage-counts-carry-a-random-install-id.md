@@ -9,7 +9,7 @@ The owner wants a true L30 chart on the bestboy.dev Logdash dashboard: how many 
 `tony_month` cannot draw it: it counts calendar months, not the last 30 days, and a person who stops using Tony never sends their last month.
 Logdash is getting a distribution that counts each user id's distinct days of `tony_day`, but Tony's events carry no user id, and Logdash's own visitor changes every day.
 The owner approved a random ID per install for this: "it is fully anonymous, an ID; I can see when someone comes back, nothing else".
-The relay, Grip, and Malini follow the same design.
+The relay and Grip follow the same design.
 Everything else in 0016 still holds, and this record restates it, so a reader needs only this one.
 
 ## Decision
@@ -35,7 +35,7 @@ Everything else in 0016 still holds, and this record restates it, so a reader ne
   - `tony_words_added`: `count`, how many words the user has.
   - `tony_hotkey_changed`: `key`, the key's name, like `Right ⌥`.
   - `tony_stats_off`: no props and no install ID, sent once as the switch turns off.
-- `Journey` (`Usage.journey`, in the same file) sends Malini's journey and day events, each once.
+- `Journey` (`Usage.journey`, in the same file) sends the shared journey and day events, each once.
   It stores an event as sent in `UserDefaults` only after the relay answers 2xx; a marker that fails waits in `usagePending` with the props it had when it happened, and goes again at the next launch or dictation.
   - A fresh install is a Mac with an empty `com.bestboyhq.tony` preferences domain at launch, checked before anything writes one and before the move to Applications.
     It stores `usageFirstOpen`, the local `YYYY-MM-DD` of that launch: the `cohort`.
@@ -56,7 +56,7 @@ Everything else in 0016 still holds, and this record restates it, so a reader ne
 
 ## Consequences
 
-- The owner sees, on the same dashboard as Grip and Malini, on how many of the last 30 days each install used Tony, and when an install comes back.
+- The owner sees, on the same dashboard as Grip, on how many of the last 30 days each install used Tony, and when an install comes back.
 - An install can now be followed across days in Logdash, but only as a random ID: it names no person or Mac, and a user who turns stats off and on again is a new install.
   Reinstalling with fresh preferences makes a new one too.
 - Monthly active days come from `tony_day` per install, so a person who stops using Tony still counts for the days they used it.

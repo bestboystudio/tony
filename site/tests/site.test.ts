@@ -94,8 +94,10 @@ test('every image has a size and alt text, and only the hero loads eagerly', () 
 		}
 	}
 	const images = all(read('index.html'), /(<img\b[^>]*>)/gu);
-	const lazy = images.filter((image) => image.includes('loading="lazy"'));
-	assert.ok(lazy.length >= 3, 'the README images below the fold load lazily');
+	const main = /<main\b[\s\S]*<\/main>/u.exec(read('index.html'))?.[0] ?? '';
+	const below = all(main, /(<img\b[^>]*>)/gu).filter((image) => !image.includes('fetchpriority="high"'));
+	assert.ok(below.length > 0, 'the page has images below the fold');
+	for (const image of below) assert.ok(image.includes('loading="lazy"'), image);
 	// The bar's brand icons sit above the fold on every page, so they load eagerly too.
 	const content = images.filter((image) => /\.webp"/u.test(image) && /alt="[^"]+"/u.test(image) && !image.includes('app-icon'));
 	for (const image of content) {

@@ -5,9 +5,9 @@ Status: superseded by 0017
 ## Context
 
 ADR 0013 counts what Tony does, but the counts cannot show how many installs reach a first dictation, where onboarding loses people, or who comes back.
-Malini's Logdash dashboard on bestboy.dev answers those questions from journey markers, active days, and active months (`apps/malini/src/lib/app/platform/usage-data.ts` in `bestboyhq/malini`), and the owner wants Tony's dashboard to match it event for event.
+A sibling Bestboy app's Logdash dashboard on bestboy.dev answers those questions from journey markers, active days, and active months, and the owner wants Tony's dashboard to match it event for event.
 A journey marker counts only when it arrives exactly once, so the 0013 rule that a failed count is dropped is wrong for markers.
-Malini also respects `DO_NOT_TRACK`, and Tony did not.
+That app also respects `DO_NOT_TRACK`, and Tony did not.
 Everything else in 0013 still holds, and this record restates it, so a reader needs only this one.
 
 ## Decision
@@ -28,7 +28,7 @@ Everything else in 0013 still holds, and this record restates it, so a reader ne
   - `tony_words_added`: `count`, how many words the user has.
   - `tony_hotkey_changed`: `key`, the key's name, like `Right ⌥`.
   - `tony_stats_off`: no props, sent once as the switch turns off.
-- `Journey` (`Usage.journey`, in the same file) sends Malini's journey, day, and month events, each once.
+- `Journey` (`Usage.journey`, in the same file) sends that app's journey, day, and month events, each once.
   It stores an event as sent in `UserDefaults` only after the relay answers 2xx; a marker that fails waits in `usagePending` with the props it had when it happened, and goes again at the next launch or dictation.
   - A fresh install is a Mac with an empty `com.bestboyhq.tony` preferences domain at launch, checked before anything writes one and before the move to Applications.
     It stores `usageFirstOpen`, the local `YYYY-MM-DD` of that launch: the `cohort`.
@@ -47,7 +47,7 @@ Everything else in 0013 still holds, and this record restates it, so a reader ne
 
 ## Consequences
 
-- The owner sees Tony's install journey, onboarding funnel, first dictation, return, and active days and months on the same dashboard as Malini's.
+- The owner sees Tony's install journey, onboarding funnel, first dictation, return, and active days and months on the same dashboard as that app's.
 - The relay answers 204 for any well-formed call and passes it to Logdash without waiting, so "sent" means the relay took it, not that Logdash stored it.
 - A count made offline is still lost; a journey marker waits for the next launch or dictation instead, and a day or month goes at the next active day.
 - The preferences domain grows by a few `usage*` keys, and an install that loses its preferences counts as a fresh install again.

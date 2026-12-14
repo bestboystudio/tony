@@ -14,7 +14,7 @@ nonisolated struct Words: Sendable {
     /// Below this confidence in a token, Parakeet was unsure of the word. It is sure of the words it knows,
     /// most 0.99 and up, even where the word model prefers the user's word ("group" for Grip, "Szymon" for
     /// Szymeo), and mostly unsure of the names it doesn't know (0.39 to 0.87: "Zimeo" for Szymeo, "Superbase"
-    /// for Supabase). The two overlap ("grid" 0.95, "Molini" for Malini 0.94), so a dictionary settles those.
+    /// for Supabase). The two overlap ("grid" 0.95, one of the user's names a vowel off 0.94), so a dictionary settles those.
     static let sure: Float = 0.9
     /// The word model's token for a letter it can't spell. It knows English letters only, so it scores a word
     /// with others ("grypę", "połyk") as noise, and "Mam grypę" became "Mam Grip".
@@ -132,7 +132,7 @@ nonisolated struct Words: Sendable {
             guard !Self.inflects(written, candidate.canonicalTerm) else { continue }
             // The word's own tokens: Parakeet is often unsure of the period after a word it knows ("grid.").
             let unsure = timings[tokens].contains { $0.token.contains(where: \.isLetter) && $0.confidence < Self.sure }
-            // Sure of a word no dictionary knows, Parakeet gets its own spelling of a name ("Molini" for Malini), but
+            // Sure of a word no dictionary knows, Parakeet gets its own spelling of a name (a vowel off), but
             // also hears names right ("Toledans"): only the word model's own preference, with no boost, swaps those.
             if !unsure {
                 guard let user = candidate.rawVocabularyCTCScore, let parakeet = candidate.rawOriginalCTCScore, user >= parakeet,
@@ -144,8 +144,8 @@ nonisolated struct Words: Sendable {
     }
 
     /// Whether a dictionary of the user's languages knows `word`. Parakeet is sure of some names it has never
-    /// heard (0.94 for "Molini", the user's Malini), but no dictionary knows them, while it knows "grid" (Grip)
-    /// and Polish "Malina". Every variant counts: plain "en" lacks "practised". A language with no dictionary
+    /// heard (0.94 for one a vowel off), but no dictionary knows them, while it knows "grid" (Grip).
+    /// Every variant counts: plain "en" lacks "practised". A language with no dictionary
     /// on the Mac knows every word, so it never swaps more.
     @MainActor static func isWord(_ word: String, in languages: Set<Language>) -> Bool {
         let checker = NSSpellChecker.shared

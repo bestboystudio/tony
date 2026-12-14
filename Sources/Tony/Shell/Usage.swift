@@ -97,7 +97,7 @@ enum Usage {
     }
 }
 
-/// The install journey and active days, as Malini sends them (ADR 0017). Each event goes once: it is
+/// The install journey and active days (ADR 0017). Each event goes once: it is
 /// stored as sent only once the relay answers OK, so one that fails goes again at the next launch or dictation. While
 /// counts are off it notes nothing, so turning them back on sends nothing from that time. Journey markers go only for a
 /// fresh install, with its `cohort`, the local day of the first open, and `days`, whole local days since then.

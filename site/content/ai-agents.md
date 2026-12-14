@@ -15,7 +15,6 @@ Tony pastes, so your prompt lands with any agent that takes paste:
 - **A coding agent in your terminal**, like Claude Code or Codex, in Terminal or any terminal app.
 - **Your editor**, like VS Code, and the agent chat inside it.
 - **Any chat box** in a browser or a native app.
-- **[Malini](https://bestboy.dev/malini)**, which runs many Claude Code agents side by side, each in its own git worktree.
 
 Tony pastes and stops: you read the prompt, then press Return yourself.
 
@@ -52,15 +51,14 @@ Prompts carry your codebase's names and your half-formed ideas.
 Tony hears them on your Mac's Neural Engine, keeps the audio in memory, and sends them nowhere: the only place your prompt goes is the app you paste it into.
 See [Privacy and offline use](/tony/docs/privacy.md).
 
-## Grip, Tony, and Malini
+## Grip and Tony
 
-Tony is a Bestboy app, like its siblings:
+Tony is a Bestboy app, like its sibling:
 
 - **[Grip](https://bestboy.dev/grip)**, the free and open source screen recorder, shows what you mean.
 - **Tony** says it.
-- **[Malini](https://bestboy.dev/malini)** runs many Claude Code agents side by side and takes each one to a merged pull request.
 
-Show it with Grip. Say it with Tony. Ship it with Malini.
+Show it with Grip. Say it with Tony.
 
 ## Related
 

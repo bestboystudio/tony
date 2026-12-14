@@ -34,7 +34,7 @@ The AGPL's notices, and the BSD and MIT code inside Sparkle and FluidAudio, requ
 - The fork's owner keeps it for their own use and offers no support, so a new pin needs its changelog and diff read first: the action runs with a write token.
   The SHA pin keeps its code fixed, and nothing but that review checks a new one.
   A GitHub change that breaks it may get no fix; the fallback is our own fork of it or the hosted CLA Assistant.
-- The fork fails a pull request whose opener wrote none of its commits, and `malini-agent[bot]` writes every commit in the pull requests `szymeo` opens, so the job skips those, and a job skipped by `if:` still passes a required check.
+- The fork fails a pull request whose opener wrote none of its commits, and an agent bot writes every commit in the pull requests `szymeo` opens, so the job skips those, and a job skipped by `if:` still passes a required check.
   A pull request `szymeo` opens with someone else's commits therefore goes unchecked.
 - The fork asks every `Co-authored-by:` identity to sign, and an AI agent cannot sign a contract, so the allowlist names the agents' trailer identities.
   The fork always asks the pull request's opener to sign, so a person still signs for every contribution, and a new agent's trailer fails the check until its identity joins the allowlist.

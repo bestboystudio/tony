@@ -112,14 +112,14 @@ import os
 
     /// A word no dictionary of the user's languages knows was misheard, however sure Parakeet was of it.
     @Test func namesNoDictionaryKnows() {
-        #expect(!Words.isWord("Molini.", in: [.english]))
+        #expect(!Words.isWord("Zimeo.", in: [.english]))
         // A language with no working dictionary on the Mac knows every word: CI's runner lists Polish, yet its
         // Polish dictionary rejects nothing.
         let polish = !Words.isWord("Qxzvbj", in: [.polish])
-        #expect(Words.isWord("Molini.", in: [.english, .polish]) == !polish)
+        #expect(Words.isWord("Zimeo.", in: [.english, .polish]) == !polish)
         #expect(Words.isWord("grid,", in: [.english, .polish]))
-        #expect(Words.isWord("Malina", in: [.english, .polish]))  // Polish
-        #expect(!Words.isWord("Malina", in: [.english]))
+        #expect(Words.isWord("Truskawka", in: [.english, .polish]))  // Polish
+        #expect(!Words.isWord("Truskawka", in: [.english]))
         #expect(Words.isWord("practised", in: [.english]))  // British
     }
 }
@@ -171,7 +171,7 @@ import os
     @Test func joinsInTheCaseHeardBeforeTheCut() {
         #expect(Segments.join([("to wyślij mi", ["proszę"]), ("Proszę zaproszenie.", [])]) == "to wyślij mi proszę zaproszenie.")
         #expect(Segments.join([("bo w czwartek?", ["Mam"]), ("mam już", [])]) == "bo w czwartek? Mam już")
-        #expect(Segments.join([("I talked to", ["malina"]), ("Malini, and", [])]) == "I talked to Malini, and")  // another word
+        #expect(Segments.join([("I talked to", ["marina"]), ("Marino, and", [])]) == "I talked to Marino, and")  // another word
         #expect(Segments.join([("so", ["for"]), ("", []), ("For", [])]) == "so For")  // silence between
     }
 
@@ -259,11 +259,11 @@ import os
     }
 
     @Test func appsOfOneNameAddUp() {
-        let names = ["app.malini.desktop.dev": "Malini", "app.malini.desktop": "Malini", "com.tdesktop.Telegram": "Telegram"]
-        let rows = Apps.rows(["app.malini.desktop": 2626, "com.tdesktop.Telegram": 8431, "app.malini.desktop.dev": 95903]) { names[$0]! }
-        #expect(rows.map(\.name) == ["Malini", "Telegram"])
+        let names = ["com.example.Notes.dev": "Notes", "com.example.Notes": "Notes", "com.tdesktop.Telegram": "Telegram"]
+        let rows = Apps.rows(["com.example.Notes": 2626, "com.tdesktop.Telegram": 8431, "com.example.Notes.dev": 95903]) { names[$0]! }
+        #expect(rows.map(\.name) == ["Notes", "Telegram"])
         #expect(rows.map(\.words) == [98529, 8431])
-        #expect(rows[0].id == "app.malini.desktop.dev")  // the icon of the one used most
+        #expect(rows[0].id == "com.example.Notes.dev")  // the icon of the one used most
     }
 }
 

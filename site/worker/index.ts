@@ -6,7 +6,7 @@ const CANONICAL_HOST = 'bestboy.dev';
 const IMMUTABLE_PREFIX = '/tony/_app/immutable/';
 const IMMUTABLE = 'public, max-age=31536000, immutable';
 const PAGE = 'public, max-age=0, stale-while-revalidate=86400';
-// Logdash's script and its events, first-party under bestboy.dev/tony, as Grip's and Malini's sites do (ADR 0015).
+// Logdash's script and its events, first-party under bestboy.dev/tony, as Grip's site does (ADR 0015).
 const LOGDASH_SCRIPT = '/tony/_ld/script.js';
 const LOGDASH_EVENTS = '/tony/_ld/events';
 const MAX_EVENTS_BYTES = 32768;
