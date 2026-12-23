@@ -103,4 +103,4 @@ When an update is ready, Restart installs it in a few seconds, and it waits unti
 ## Can I read the code?
 
 Yes, on [GitHub](https://github.com/bestboyhq/tony).
-Every release is built by CI from a tagged commit, and issues and pull requests are welcome.
+Every release is built by CI from a tagged commit, and issues are welcome.

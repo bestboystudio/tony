@@ -18,10 +18,11 @@ A change that makes or reverses a decision writes a new record with the `adr` sk
 | [0011](0011-trademarks-apart-from-the-agpl-and-a-cla-for-contributions.md) | Superseded by 0014: copyright with Szymon Grącki and contributors; trademarks and the CLA apart        |
 | [0012](0012-the-sites-open-graph-image-is-a-render-of-its-hero.md)         | 0009's site; its Open Graph image is a render of the hero, checked by a test, at a content-named URL   |
 | [0013](0013-usage-counts-through-bestboy-dev.md)                           | Superseded by 0016: 0001's privacy, plus usage counts through bestboy.dev, on unless turned off        |
-| [0014](0014-the-site-footer-names-bestboy.md)                              | 0011, but the site footer names Bestboy; license notices keep naming Szymon Grącki                     |
+| [0014](0014-the-site-footer-names-bestboy.md)                              | Superseded by 0021: 0011, but the site footer names Bestboy; license notices name Szymon Grącki        |
 | [0015](0015-the-site-counts-download-clicks-through-logdash.md)            | Site loads Logdash first-party; each download click sends `tony_web_download_started` and its place    |
 | [0016](0016-usage-journey-active-days-and-do-not-track.md)                 | Superseded by 0017: 0013, plus journey, day, and month events, sent once; `DO_NOT_TRACK` honored       |
 | [0017](0017-usage-counts-carry-a-random-install-id.md)                     | 0016, plus a random install ID that turning stats off deletes; `tony_month` goes                       |
 | [0018](0018-capture-through-an-ioproc-on-the-one-mic.md)                   | Capture through an IOProc on the one mic Tony records; no `AVAudioEngine`, so idle holds no device     |
 | [0019](0019-show-the-words-while-the-user-speaks.md)                       | Parakeet Ultra drafts every ~0.45 s; a caption above the pill shows each word as it lands              |
 | [0020](0020-mute-the-mic-of-every-other-app-while-tony-listens.md)         | Mute other apps' mics while Tony listens, through Core Audio's per-process `'pimt'`; undo it after     |
+| [0021](0021-no-outside-pull-requests-so-no-cla.md)                         | 0014 without the CLA: only collaborators open pull requests, everyone else opens an issue              |

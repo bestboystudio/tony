@@ -35,7 +35,7 @@ Every domain obeys these invariants:
 
 ## License: AGPL-3.0
 
-Tony is `AGPL-3.0-only` (`LICENSE`), like Grip, `Copyright (C) 2026 Szymon Grącki and Tony contributors` (ADR 0014).
+Tony is `AGPL-3.0-only` (`LICENSE`), like Grip, `Copyright (C) 2026 Szymon Grącki and Tony contributors` (ADR 0021).
 That line, with © in the UI, is the copyright in every license notice: About, `NSHumanReadableCopyright`, `NOTICE`, and the README.
 "Best Boy" is a brand, not a legal entity, so it is never the copyright holder in a license notice.
 The site's footer names the brand, like every Bestboy site's: `© 2026 Bestboy and Tony contributors`.
@@ -51,9 +51,7 @@ The site's footer names the brand, like every Bestboy site's: `© 2026 Bestboy a
   The Mac App Store is out: its terms conflict with the AGPL.
 - About (a page of the menu bar panel) shows the copyright, the no-warranty notice, the license, a link to the source, and credits for Parakeet (NVIDIA, post-trained by Moondream), Parakeet CTC 110M (NVIDIA), Silero VAD, FluidAudio, fastcluster, and Sparkle: the AGPL's "Appropriate Legal Notices" plus the CC-BY credit.
 - The names Tony and Best Boy and their logos are outside the license (AGPL section 7(e)): `TRADEMARKS.md` says how others may use them.
-- Every contributor signs `CLA.md` once, with a comment the CLA bot (`.github/workflows/cla.yml`) asks for on their first pull request, so the owner can also ship contributions under other terms.
-  The bot keeps signatures on the `cla-signatures` branch; never merge it into main.
-  The `main` ruleset requires its check, `cla`, by the job's id, so renaming the job blocks every pull request.
+- Only collaborators can open pull requests, by a setting of the GitHub repository and not a file here, and everyone else opens an issue, so there is no CLA (ADR 0021).
 - CI builds every release from a tagged commit, so each binary's source is public.
 - A server we write for Tony (sync, cloud features) is AGPL too, lives in this repo, and offers its source to its users (AGPL section 13).
 

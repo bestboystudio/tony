@@ -313,11 +313,10 @@ The clips and the panel in this README are Tony's own, recorded with nothing on 
 
 # Contributing
 
-Issues and pull requests are welcome.
+Issues are welcome: a bug, an app where the text doesn't land, an idea.
+Tony takes no pull requests from outside.
+The code is still yours to [build](#build-from-source), change, and fork.
 Read [AGENTS.md](AGENTS.md) for the invariants and the code style, and the skill in [`.agents/skills/`](.agents/skills) for the area you touch: each one lists what dictation apps in that area usually get wrong.
-Pull request titles follow [Conventional Commits](https://www.conventionalcommits.org), and every merged `feat` or `fix` ships to users as an in-app update.
-Contributions require signing the [Contributor License Agreement](CLA.md): on your first pull request, the CLA bot asks you to, with a one-line comment.
-You keep the copyright in your work, and the agreement lets the maintainer also ship it under other license terms.
 
 # Credits
 
@@ -338,4 +337,3 @@ Copyright (C) 2026 Szymon Grącki and Tony contributors
 
 Licensed under [AGPL-3.0-only](LICENSE).
 As an additional term under AGPL section 7(e), the license grants no rights to the names Tony and Best Boy or their logos: [TRADEMARKS.md](TRADEMARKS.md) says how you may use them.
-Contributions require signing the [Contributor License Agreement](CLA.md).
