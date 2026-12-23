@@ -34,7 +34,14 @@ final class Dictation {
     private(set) var phase = Phase.idle {
         didSet {
             if phase != oldValue { onPhase?(phase) }
-            if (phase == .listening) != (oldValue == .listening) { phase == .listening ? ducking?.duck() : ducking?.restore() }
+            guard (phase == .listening) != (oldValue == .listening) else { return }
+            if phase == .listening {
+                gate?.close()
+                ducking?.duck()
+            } else {
+                gate?.open()
+                ducking?.restore()
+            }
         }
     }
     private(set) var handsFree = false
@@ -46,6 +53,7 @@ final class Dictation {
 
     @ObservationIgnored let mic = Mic()
     @ObservationIgnored let ducking: Ducking?
+    @ObservationIgnored let gate: Gate?
     @ObservationIgnored private(set) var hotkey: Hotkey!
     @ObservationIgnored var languages: Set<Language> = []
     @ObservationIgnored var onPhase: ((Phase) -> Void)?
@@ -63,17 +71,26 @@ final class Dictation {
     @ObservationIgnored private var dismiss: Task<Void, Never>?
     /// Text of an earlier dictation that couldn't land while a newer one listened: it lands with the newer one.
     @ObservationIgnored private var carry: String?
+    /// Apps that heard the user since macOS wouldn't mute them, to name once the text lands.
+    @ObservationIgnored private var overheard: [String] = []
+    /// Each app is named once: the user knows then.
+    @ObservationIgnored private var warned: Set<String> = []
     @ObservationIgnored private var keyDown = ContinuousClock.now
     /// Bumped by every start and cancel, so a stale dictation never touches the current one.
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private let log = Logger(subsystem: "com.bestboyhq.tony", category: "dictation")
 
-    init(speech: Speech, ducking: Ducking? = Ducking()) {
+    init(speech: Speech, ducking: Ducking? = Ducking(), gate: Gate? = Gate()) {
         self.speech = speech
         self.ducking = ducking
+        self.gate = gate
         hotkey = Hotkey { [weak self] input in self?.handle(input) }
         mic.onInterrupted = { [weak self] in
             Task { @MainActor in self?.interrupted() }
+        }
+        gate?.onUnmuted = { [weak self] process in
+            guard let app = Gate.app(process) else { return }
+            Task { @MainActor in self?.overheard(by: app) }
         }
     }
 
@@ -269,6 +286,19 @@ final class Dictation {
         guard Paste.paste(text) else { return pasteFailed() }
         phase = .idle
         announce("Inserted")
+        warn()
+    }
+
+    func overheard(by app: String) {
+        if warned.insert(app).inserted { overheard.append(app) }
+    }
+
+    /// Names the apps that heard the dictation, so the user mutes themself there before the next one.
+    func warn() {
+        guard !overheard.isEmpty else { return }
+        let apps = overheard.formatted(.list(type: .and).locale(Locale(identifier: "en_US")))
+        overheard = []
+        notify("macOS can't mute \(apps): mute yourself there first.")
     }
 
     /// Tony couldn't press ⌘V, so the text waits on the clipboard for the user's own.
@@ -290,7 +320,7 @@ final class Dictation {
     }
 
     /// The HUD as it is while the user has said `preview`, transcribing after key up, or gone: for
-    /// `Tony --transcribe -hud YES`, which has no mic, key, or paste, and no ducking.
+    /// `Tony --transcribe -hud YES`, which has no mic, key, or paste, and no ducking or gate.
     func show(_ preview: String, _ phase: Phase = .listening) {
         self.preview = preview
         self.phase = phase

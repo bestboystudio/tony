@@ -338,6 +338,132 @@ import os
     }
 }
 
+/// This process plays the app that listens, so no app of the user's goes silent (ADR 0020).
+@Suite(.serialized) struct GateTests {
+    let me: AudioObjectID
+
+    init() throws {
+        me = try #require(Gate.processes().first { Devices.value($0, kAudioProcessPropertyPID) == getpid() })
+    }
+
+    /// 1 when macOS gives this process only zeros from every mic. Waits for it, as long as a loaded CI machine needs.
+    private func reaches(_ expected: UInt32, sourceLocation: SourceLocation = #_sourceLocation) async throws {
+        let deadline = ContinuousClock.now + .seconds(5)
+        while Devices.value(me, Gate.inputMute) != expected, .now < deadline { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(Devices.value(me, Gate.inputMute) == expected, sourceLocation: sourceLocation)
+    }
+
+    private func set(_ muted: UInt32) {
+        var address = Devices.address(kAudioHardwarePropertyProcessInputMute), muted = muted
+        AudioObjectSetPropertyData(AudioObjectID(kAudioObjectSystemObject), &address, 0, nil, 4, &muted)
+    }
+
+    @Test func mutesWhoListensAndUnmutesThemAfter() async throws {
+        defer { set(0) }
+        let me = me
+        let listening = Atomic(false)
+        let gate = Gate { listening.load(ordering: .relaxed) ? [me] : [] }
+
+        // It opens its mic mid-dictation: muted then.
+        gate.close()
+        try await reaches(0)
+        listening.store(true, ordering: .relaxed)
+        try await reaches(1)
+        gate.open()
+        try await reaches(0)
+
+        // Muted by its own user: Tony never unmutes it.
+        set(1)
+        gate.close()
+        gate.openNow()
+        try await reaches(1)
+        set(0)
+
+        // Tony crashed mid-dictation: the next launch gives the app its mic back.
+        gate.close()
+        try await reaches(1)
+        let relaunched = Gate { [] }
+        try await reaches(0)
+        gate.openNow()
+        relaunched.openNow()
+        #expect(UserDefaults.standard.object(forKey: Gate.savedKey) == nil)
+
+        // An app that took the pid of one Tony muted keeps its own mute.
+        set(1)
+        UserDefaults.standard.set([String(getpid()): 1.0], forKey: Gate.savedKey)
+        Gate { [] }.openNow()
+        try await reaches(1)
+    }
+
+    /// A macOS without the flag: the app that still hears the user is reported, and nothing is left to undo.
+    @Test func reportsWhoItCannotMute() async throws {
+        let me = me
+        let reported = Atomic<AudioObjectID>(0)
+        let gate = Gate(listeners: { [me] }, flag: 0x6E6F_6E65)  // 'none'
+        gate.onUnmuted = { reported.store($0, ordering: .relaxed) }
+        gate.close()
+        let deadline = ContinuousClock.now + .seconds(5)
+        while reported.load(ordering: .relaxed) == 0, .now < deadline { try await Task.sleep(for: .milliseconds(10)) }
+        gate.openNow()
+        #expect(reported.load(ordering: .relaxed) == me)
+        #expect(UserDefaults.standard.object(forKey: Gate.savedKey) == nil)
+
+        // One it can mute is not.
+        reported.store(0, ordering: .relaxed)
+        let working = Gate { [me] }
+        working.onUnmuted = { reported.store($0, ordering: .relaxed) }
+        working.close()
+        try await reaches(1)
+        try await Task.sleep(for: .milliseconds(100))
+        working.openNow()
+        #expect(reported.load(ordering: .relaxed) == 0)
+    }
+
+    @MainActor @Test func namesEachAppThatHeardOnce() {
+        _ = NSApplication.shared
+        let dictation = Dictation(speech: Speech(), ducking: nil, gate: nil)
+        dictation.warn()
+        #expect(dictation.phase == .idle)
+        for app in ["Discord", "Grip", "Discord"] { dictation.overheard(by: app) }
+        dictation.warn()
+        #expect(dictation.phase == .notice(.init(message: "macOS can't mute Discord and Grip: mute yourself there first.")))
+        dictation.dismissNotice()
+        dictation.overheard(by: "Discord")
+        dictation.warn()
+        #expect(dictation.phase == .idle)
+    }
+
+    /// Opens a wired mic for two seconds; skipped where Tony may not use the mic, there is none, or it hears nothing.
+    @Test(.enabled(if: AVCaptureDevice.authorizationStatus(for: .audio) == .authorized && !Devices.lidClosed && Devices.inputs().contains(where: \.isBuiltIn)))
+    func theMicOfAMutedAppSendsOnlySilence() async throws {
+        defer { set(0) }
+        let me = me
+        let gate = Gate { [me] }
+        let mic = Mic()
+        mic.use(uid: Devices.inputs().first(where: \.isBuiltIn)?.uid)
+        /// The loudest sample over half a second, once the change had time to reach the mic.
+        let peak = OSAllocatedUnfairLock(initialState: Float(0))
+        func loudest() async throws -> Float {
+            try await Task.sleep(for: .milliseconds(400))
+            peak.withLock { $0 = 0 }
+            try await Task.sleep(for: .milliseconds(500))
+            return peak.withLock { $0 }
+        }
+        mic.start(keyDownAt: 0, onSamples: { chunk in peak.withLock { $0 = max($0, chunk.map(abs).max() ?? 0) } }, onError: { Issue.record($0) })
+        try await reaches(0)
+        // A CI machine's virtual mic sends only zeros, unmuted too: nothing here for the mute to silence.
+        if try await loudest() == 0 {
+            #expect(await mic.stop().value.silent)
+            try Test.cancel("The mic sends only silence, unmuted too")
+        }
+        gate.close()
+        #expect(try await loudest() == 0)
+        gate.open()
+        #expect(try await loudest() > 0)
+        _ = await mic.stop().value
+    }
+}
+
 /// Opens each wired mic for a second and a half; skipped where Tony may not use the mic.
 @Suite struct MicTests {
     @Test(.enabled(if: AVCaptureDevice.authorizationStatus(for: .audio) == .authorized))

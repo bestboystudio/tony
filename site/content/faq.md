@@ -87,6 +87,14 @@ Filler words come out, and the sentence around them keeps its commas and capital
 It fades out when you press the key and back in after you let go.
 On macOS 15.4 and later, the song or video playing pauses once it's quiet and plays on from the same spot, and music you had off stays off.
 
+## Does my Discord or Zoom call hear me dictate?
+
+No.
+While Tony listens, every other app with your mic open hears silence, and it hears you again when you let go.
+You stay in the call, and if you had muted yourself, you stay muted.
+A screen recorder with your mic open misses the dictation too.
+If macOS can't mute an app, Tony names it once your text lands, so you can mute yourself there.
+
 ## How does Tony update?
 
 It updates itself from GitHub Releases, checking quietly at launch, every four hours, and when your Mac wakes.

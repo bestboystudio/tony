@@ -202,6 +202,10 @@ Settings sits one page over, with the four choices that people really differ on.
 - **Your music waits while you talk.** Other audio fades out the moment you press the key and back in after you let go, so neither you nor the mic hears it.
   The song or video playing pauses once it is quiet and plays on from the same spot, and music you had off stays off.
   Even if Tony crashes mid-dictation, your volume comes back the next time it opens.
+- **Your call doesn't hear you dictate.** While Tony listens, Discord, Zoom, and every other app with your mic open hear silence, and they hear you again when you let go.
+  You stay in the call, and if you had muted yourself, you stay muted.
+  A screen recorder with your mic open misses the dictation too.
+  If macOS can't mute an app, Tony names it once your text lands, so you can mute yourself there.
 - **Your AirPods keep sounding good.** Tony prefers the built-in mic, since an open AirPods mic drops your music to phone-call quality.
 - **Problems in plain words.** A closed lid, a muted mic, an app holding secure input, or a Tony moved while running gets one sentence and, where it helps, the button that fixes it.
 - **Unplug mid-sentence, keep the sentence.** When your mic goes away while you talk, Tony types what it heard.
@@ -254,6 +258,7 @@ Tony is built so they cannot happen.
 | A Bluetooth headset drops to phone-call quality | Tony prefers the built-in mic, and opens a mic only while you talk. |
 | The orange mic dot stays on all day | Between dictations Tony holds no audio device. |
 | Your music plays into the mic | Other audio fades out and pauses while you talk. |
+| Your Discord call hears you dictate | Every other app's mic goes silent while you talk. |
 | Unplugging the mic loses the sentence | Tony types what it heard. |
 | Quitting mid-dictation loses it | Quitting types it first. |
 
@@ -276,7 +281,8 @@ Tony goes online only to download the speech model once (about 600 MB), the mode
 # How it works
 
 ```
-fn down → event tap → other audio fades, media pauses → Core Audio, 16 kHz → Silero VAD
+fn down → event tap → other audio fades, media pauses, other apps' mics mute
+        → Core Audio, 16 kHz → Silero VAD
         → Parakeet Ultra and Parakeet CTC 110M on the Neural Engine
         → fillers out, fit to the cursor → clipboard → ⌘V
 ```

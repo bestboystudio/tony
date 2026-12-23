@@ -239,12 +239,12 @@
 			body: 'Other audio fades out and pauses while you talk.',
 		},
 		{
-			title: 'Unplugging the mic loses the sentence',
-			body: 'Tony types what it heard.',
+			title: 'Your Discord call hears you dictate',
+			body: 'Every other app’s mic goes silent while you talk.',
 		},
 		{
-			title: 'Quitting mid‑dictation loses it',
-			body: 'Quitting types it first.',
+			title: 'Unplugging the mic or quitting loses the sentence',
+			body: 'Tony still types what it heard.',
 		},
 	];
 
