@@ -35,7 +35,7 @@ Every domain obeys these invariants:
 
 ## License: AGPL-3.0
 
-Tony is `AGPL-3.0-only` (`LICENSE`), like Grip, `Copyright (C) 2026 Szymon Grącki and Tony contributors` (ADR 0014).
+Tony is `AGPL-3.0-only` (`LICENSE`), like Grip, `Copyright (C) 2026 Szymon Grącki and Tony contributors` (ADR 0021).
 That line, with © in the UI, is the copyright in every license notice: About, `NSHumanReadableCopyright`, `NOTICE`, and the README.
 "Best Boy" is a brand, not a legal entity, so it is never the copyright holder in a license notice.
 The site's footer names the brand, like every Bestboy site's: `© 2026 Bestboy and Tony contributors`.
@@ -51,9 +51,7 @@ The site's footer names the brand, like every Bestboy site's: `© 2026 Bestboy a
   The Mac App Store is out: its terms conflict with the AGPL.
 - About (a page of the menu bar panel) shows the copyright, the no-warranty notice, the license, a link to the source, and credits for Parakeet (NVIDIA, post-trained by Moondream), Parakeet CTC 110M (NVIDIA), Silero VAD, FluidAudio, fastcluster, and Sparkle: the AGPL's "Appropriate Legal Notices" plus the CC-BY credit.
 - The names Tony and Best Boy and their logos are outside the license (AGPL section 7(e)): `TRADEMARKS.md` says how others may use them.
-- Every contributor signs `CLA.md` once, with a comment the CLA bot (`.github/workflows/cla.yml`) asks for on their first pull request, so the owner can also ship contributions under other terms.
-  The bot keeps signatures on the `cla-signatures` branch; never merge it into main.
-  The `main` ruleset requires its check, `cla`, by the job's id, so renaming the job blocks every pull request.
+- Only collaborators can open pull requests, by a setting of the GitHub repository and not a file here, and everyone else opens an issue, so there is no CLA (ADR 0021).
 - CI builds every release from a tagged commit, so each binary's source is public.
 - A server we write for Tony (sync, cloud features) is AGPL too, lives in this repo, and offers its source to its users (AGPL section 13).
 
@@ -86,7 +84,7 @@ The site's footer names the brand, like every Bestboy site's: `© 2026 Bestboy a
 - `release/Tony.app/Contents/MacOS/Tony --panel -backdrop <png> -stats <json> -last <text>` draws the panel's Home and Settings side by side the same way, with made-up stats.
 - `node scripts/readme/make.ts [demo... | panel]` records the README's and the site's clips and stills from the real app with both modes, in dark and light, with nothing on the screen (Homebrew's ffmpeg and cwebp, and Screen Recording for the terminal).
 - `node scripts/icon.ts` redraws the artwork in `build/Tony.icon` from the numbers at its top.
-- `node --test 'scripts/*.test.ts'` tests the release tooling, that `build/Tony.icon` matches `scripts/icon.ts`, that `docs/adr/README.md` lists every ADR, and that About, `NOTICE`, and the copyright line agree (Node 24).
+- `node --test 'scripts/*.test.ts'` tests the release tooling, when CI reruns itself, that `build/Tony.icon` matches `scripts/icon.ts`, that `docs/adr/README.md` lists every ADR, and that About, `NOTICE`, and the copyright line agree (Node 24).
 - In `site/` (Node 24, pnpm through Corepack): `pnpm install`, then `pnpm dev` serves the site with hot reload, `pnpm check` type-checks it, and `pnpm test` builds it into `site/build/` and runs its tests.
   `pnpm og` renders the Open Graph image, `site/src/lib/assets/og.png`, from the hero in the Mac's Chrome (`CHROME` names another), and the tests fail while it is stale.
   `npx wrangler@4 dev` serves the built site through the Worker, as on bestboy.dev.
@@ -102,6 +100,8 @@ Ported from Grip, where each piece is proven.
 - Versions live in `v*` tags.
   CI writes the version into both `CFBundleShortVersionString` and `CFBundleVersion`, since Sparkle compares `CFBundleVersion`.
 - The release job (`release` in `.github/workflows/ci.yml`, ported from Grip): import the Developer ID certificate into a temporary keychain, build, sign with the hardened runtime, notarize and staple the DMG, sign the update zip with Sparkle's EdDSA key, generate `appcast.xml`, run the update end-to-end test, then `gh release create v<version>` with the DMG, the zip, and the appcast.
+- When GitHub has no machine for a job within 15 minutes, `.github/workflows/rerun.yml` reruns it, up to ten attempts, while its commit is still the newest on its branch.
+  A real failure stays failed.
 - Sparkle reads `https://github.com/bestboyhq/tony/releases/latest/download/appcast.xml`, so the repo must be public before the first release.
 - Secrets: `CSC_LINK`, `CSC_KEY_PASSWORD`, `APPLE_ID`, `APPLE_APP_SPECIFIC_PASSWORD` (the same values as Grip), and `SPARKLE_PRIVATE_KEY`, whose public half is `SUPublicEDKey` in `Info.plist`.
   Team ID `59F3NS99CS`, bundle id `com.bestboyhq.tony`.

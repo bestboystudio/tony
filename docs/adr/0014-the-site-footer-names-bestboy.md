@@ -1,6 +1,6 @@
 # 0014 - The site's footer names Bestboy, license notices name the holder
 
-Status: accepted
+Status: superseded by 0021
 
 ## Context
 
