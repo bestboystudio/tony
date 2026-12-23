@@ -34,5 +34,5 @@ The same flag is on every process object as `'pimt'`, which is not in the header
 - Tony depends on a property Apple doesn't document: where macOS lacks it, Tony mutes nothing, and the notice says so after the first dictation an app heard.
   Nobody has checked macOS 15.
   A part of macOS other than FaceTime that listens unmuted is not named.
-- `GateTests` runs on the real flag and fails when macOS stops taking it, on the developer's Mac and on CI's macOS 26, and, on a Mac with a mic, when a muted process hears anything but zeros.
+- `GateTests` runs on the real flag and fails when macOS stops taking it, on the developer's Mac and on CI's macOS 26, and, on a Mac with a mic that hears something, which CI's doesn't, when a muted process hears anything but zeros.
   Nothing automatic checks a real call app; the audio skill's done check names it.
