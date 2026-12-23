@@ -20,6 +20,7 @@ Microphone capture, from key down to the samples the model hears.
   MediaRemote obeys only Apple's processes since macOS 15.4, so `osascript` sends the commands; the command is sent without waiting, so the script waits for it to land.
 - Every other app with a mic open (a Discord call, a meeting, a recorder) hears silence while Tony listens (`Gate`): Tony sets Core Audio's input mute on each of those processes, so the user's voice goes to Tony alone (ADR 0020).
   An app that muted itself stays muted, and a quit or crash mid-dictation never leaves a call muted.
+  An app macOS won't mute is named once in the HUD, after the text lands, by the name the user knows, not its helper's.
 - Leave the system input volume where the user set it, and the mic unmuted: both reach Tony too.
 - Convert once to what the model wants, 16 kHz mono Float32, with `AVAudioConverter`, whatever the device delivers (44.1 or 48 kHz, stereo, 24-bit).
 - Capture through an IOProc on the one device Tony records, created on key down and destroyed on key up, so idle Tony holds no audio device (ADR 0018).

@@ -205,7 +205,7 @@ Settings sits one page over, with the four choices that people really differ on.
 - **Your call doesn't hear you dictate.** While Tony listens, Discord, Zoom, and every other app with your mic open hear silence, and they hear you again when you let go.
   You stay in the call, and if you had muted yourself, you stay muted.
   A screen recorder with your mic open misses the dictation too.
-  Tested on macOS 27: on an older one, try it once before you count on it.
+  If macOS can't mute an app, Tony names it once your text lands, so you can mute yourself there.
 - **Your AirPods keep sounding good.** Tony prefers the built-in mic, since an open AirPods mic drops your music to phone-call quality.
 - **Problems in plain words.** A closed lid, a muted mic, an app holding secure input, or a Tony moved while running gets one sentence and, where it helps, the button that fixes it.
 - **Unplug mid-sentence, keep the sentence.** When your mic goes away while you talk, Tony types what it heard.

@@ -71,6 +71,10 @@ final class Dictation {
     @ObservationIgnored private var dismiss: Task<Void, Never>?
     /// Text of an earlier dictation that couldn't land while a newer one listened: it lands with the newer one.
     @ObservationIgnored private var carry: String?
+    /// Apps that heard the user since macOS wouldn't mute them, to name once the text lands.
+    @ObservationIgnored private var overheard: [String] = []
+    /// Each app is named once: the user knows then.
+    @ObservationIgnored private var warned: Set<String> = []
     @ObservationIgnored private var keyDown = ContinuousClock.now
     /// Bumped by every start and cancel, so a stale dictation never touches the current one.
     @ObservationIgnored private var generation = 0
@@ -83,6 +87,10 @@ final class Dictation {
         hotkey = Hotkey { [weak self] input in self?.handle(input) }
         mic.onInterrupted = { [weak self] in
             Task { @MainActor in self?.interrupted() }
+        }
+        gate?.onUnmuted = { [weak self] process in
+            guard let app = Gate.app(process) else { return }
+            Task { @MainActor in self?.overheard(by: app) }
         }
     }
 
@@ -278,6 +286,19 @@ final class Dictation {
         guard Paste.paste(text) else { return pasteFailed() }
         phase = .idle
         announce("Inserted")
+        warn()
+    }
+
+    func overheard(by app: String) {
+        if warned.insert(app).inserted { overheard.append(app) }
+    }
+
+    /// Names the apps that heard the dictation, so the user mutes themself there before the next one.
+    func warn() {
+        guard !overheard.isEmpty else { return }
+        let apps = overheard.formatted(.list(type: .and).locale(Locale(identifier: "en_US")))
+        overheard = []
+        notify("macOS can't mute \(apps): mute yourself there first.")
     }
 
     /// Tony couldn't press ⌘V, so the text waits on the clipboard for the user's own.

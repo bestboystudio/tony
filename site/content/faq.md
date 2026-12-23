@@ -93,7 +93,7 @@ No.
 While Tony listens, every other app with your mic open hears silence, and it hears you again when you let go.
 You stay in the call, and if you had muted yourself, you stay muted.
 A screen recorder with your mic open misses the dictation too.
-Tested on macOS 27: on an older one, try it once before you count on it.
+If macOS can't mute an app, Tony names it once your text lands, so you can mute yourself there.
 
 ## How does Tony update?
 

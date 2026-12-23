@@ -395,6 +395,44 @@ import os
         try await reaches(1)
     }
 
+    /// A macOS without the flag: the app that still hears the user is reported, and nothing is left to undo.
+    @Test func reportsWhoItCannotMute() async throws {
+        let me = me
+        let reported = Atomic<AudioObjectID>(0)
+        let gate = Gate(listeners: { [me] }, flag: 0x6E6F_6E65)  // 'none'
+        gate.onUnmuted = { reported.store($0, ordering: .relaxed) }
+        gate.close()
+        let deadline = ContinuousClock.now + .seconds(5)
+        while reported.load(ordering: .relaxed) == 0, .now < deadline { try await Task.sleep(for: .milliseconds(10)) }
+        gate.openNow()
+        #expect(reported.load(ordering: .relaxed) == me)
+        #expect(UserDefaults.standard.object(forKey: Gate.savedKey) == nil)
+
+        // One it can mute is not.
+        reported.store(0, ordering: .relaxed)
+        let working = Gate { [me] }
+        working.onUnmuted = { reported.store($0, ordering: .relaxed) }
+        working.close()
+        try await reaches(1)
+        try await Task.sleep(for: .milliseconds(100))
+        working.openNow()
+        #expect(reported.load(ordering: .relaxed) == 0)
+    }
+
+    @MainActor @Test func namesEachAppThatHeardOnce() {
+        _ = NSApplication.shared
+        let dictation = Dictation(speech: Speech(), ducking: nil, gate: nil)
+        dictation.warn()
+        #expect(dictation.phase == .idle)
+        for app in ["Discord", "Grip", "Discord"] { dictation.overheard(by: app) }
+        dictation.warn()
+        #expect(dictation.phase == .notice(.init(message: "macOS can't mute Discord and Grip: mute yourself there first.")))
+        dictation.dismissNotice()
+        dictation.overheard(by: "Discord")
+        dictation.warn()
+        #expect(dictation.phase == .idle)
+    }
+
     /// Opens a wired mic for two seconds; skipped where Tony may not use the mic or there is none.
     @Test(.enabled(if: AVCaptureDevice.authorizationStatus(for: .audio) == .authorized && !Devices.lidClosed && Devices.inputs().contains(where: \.isBuiltIn)))
     func theMicOfAMutedAppSendsOnlySilence() async throws {

@@ -110,7 +110,7 @@ nonisolated enum Devices {
         return pointer.load(as: T.self)
     }
 
-    private static func string(_ id: AudioObjectID, _ selector: AudioObjectPropertySelector) -> String? {
+    static func string(_ id: AudioObjectID, _ selector: AudioObjectPropertySelector) -> String? {
         var address = address(selector)
         var size = UInt32(MemoryLayout<Unmanaged<CFString>?>.size)
         var string: Unmanaged<CFString>?

@@ -1,3 +1,4 @@
+import AppKit
 import CoreAudio
 import Foundation
 
@@ -9,17 +10,21 @@ nonisolated final class Gate: @unchecked Sendable {
     /// call muted for good. The launch time tells the app from a later one with its pid.
     static let savedKey = "gated"
     /// 1 when a process gets only zeros from every mic: `kAudioHardwarePropertyProcessInputMute`, which a process
-    /// sets on itself, for any process. Not in Apple's headers; where macOS lacks it, Tony mutes nothing.
+    /// sets on itself, for any process. Not in Apple's headers; where macOS lacks it, Tony mutes nothing and says so.
     static let inputMute = AudioObjectPropertySelector(0x7069_6D74)  // 'pimt'
 
     private let queue = DispatchQueue(label: "com.bestboyhq.tony.gate", qos: .userInteractive)
     /// The processes to keep the voice from.
     private let listeners: @Sendable () -> [AudioObjectID]
+    private let flag: AudioObjectPropertySelector
+    /// Called on the gate's queue with each process macOS wouldn't mute, which hears the user, at each look.
+    var onUnmuted: (@Sendable (AudioObjectID) -> Void)?
     /// Set while the gate is closed. Confined to `queue`.
     private var timer: DispatchSourceTimer?
 
-    init(listeners: @escaping @Sendable () -> [AudioObjectID] = Gate.recording) {
+    init(listeners: @escaping @Sendable () -> [AudioObjectID] = Gate.recording, flag: AudioObjectPropertySelector = Gate.inputMute) {
         self.listeners = listeners
+        self.flag = flag
         queue.async { [self] in
             reopen()  // what a crash left muted
             _ = listeners()  // the first look takes 300 ms, the next ones 4: not at the first key down
@@ -51,10 +56,13 @@ nonisolated final class Gate: @unchecked Sendable {
     // ponytail: an app that mutes itself through this same property mid-dictation is unmuted after, since macOS
     // keeps one flag and doesn't say who set it. Call apps mute their own track, which stays theirs.
     private func sweep() {
-        for process in listeners() where Devices.value(process, Self.inputMute) == UInt32(0) {
+        for process in listeners() {
             guard let pid: pid_t = Devices.value(process, kAudioProcessPropertyPID) else { continue }
-            Self.saved[String(pid)] = Self.launched(pid)
-            Self.mute(process, 1)
+            if Devices.value(process, flag) == UInt32(0) {
+                Self.saved[String(pid)] = Self.launched(pid)
+                Self.mute(process, 1)
+            }
+            if Devices.value(process, flag) != UInt32(1) { onUnmuted?(process) }
         }
     }
 
@@ -76,6 +84,18 @@ nonisolated final class Gate: @unchecked Sendable {
         processes().filter {
             Devices.value($0, kAudioProcessPropertyIsRunningInput) == UInt32(1) && Devices.value($0, kAudioProcessPropertyPID) != getpid()
         }
+    }
+
+    /// The app that hears the user through `process`, by the name they know: "Discord" for its "Discord Helper", as
+    /// macOS names it when it asks for the mic. nil while it holds no mic, and for a part of macOS other than FaceTime.
+    static func app(_ process: AudioObjectID) -> String? {
+        let mics: [AudioDeviceID] = Devices.array(process, kAudioProcessPropertyDevices, scope: kAudioObjectPropertyScopeInput)
+        guard !mics.isEmpty, let pid: pid_t = Devices.value(process, kAudioProcessPropertyPID) else { return nil }
+        if Devices.string(process, kAudioProcessPropertyBundleID) == "com.apple.avconferenced" { return "FaceTime" }
+        // Not in Apple's headers either; without it a helper goes by its own name.
+        let responsible = dlsym(UnsafeMutableRawPointer(bitPattern: -2), "responsibility_get_pid_responsible_for_pid")
+            .map { unsafeBitCast($0, to: (@convention(c) (pid_t) -> pid_t).self)(pid) } ?? pid
+        return NSRunningApplication(processIdentifier: responsible)?.localizedName
     }
 
     static func processes() -> [AudioObjectID] {

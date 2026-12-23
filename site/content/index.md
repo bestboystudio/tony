@@ -64,6 +64,7 @@ fn down → event tap → other audio fades, media pauses, other apps' mics mute
   On macOS 15.4 and later, the song or video playing pauses once it's quiet and plays on from the same spot, and music you had off stays off.
 - **Your call doesn't hear you dictate.** While Tony listens, Discord, Zoom, and every other app with your mic open hear silence, and they hear you again when you let go.
   You stay in the call, and if you had muted yourself, you stay muted.
+  If macOS can't mute an app, Tony names it once your text lands, so you can mute yourself there.
 - **Your AirPods keep sounding good.** Tony prefers the built-in mic, since opening an AirPods mic drops your music to phone-call quality.
 - **Problems in plain words.** A closed lid, a muted mic, an app holding secure input, or a Tony moved while running gets one plain sentence and, where it helps, a button that fixes it.
 - **Plays by your settings.** Light and dark, Reduce Motion, Reduce Transparency, Increase Contrast, and VoiceOver, which hears when Tony listens, types, or cancels.
