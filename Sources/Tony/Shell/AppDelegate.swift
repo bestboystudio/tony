@@ -43,7 +43,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let speech = Speech()
         await speech.prepare()
         await speech.learn(Prefs.words)
-        let dictation = UserDefaults.standard.bool(forKey: "hud") ? Dictation(speech: speech, ducking: nil) : nil
+        let dictation = UserDefaults.standard.bool(forKey: "hud") ? Dictation(speech: speech, ducking: nil, gate: nil) : nil
         let scenes = ["backdrop", "landed"].map(image)
         let scene = scenes[0].map(Self.scene)
         // With no scene, on a plain dark backdrop.
@@ -230,6 +230,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        dictation.gate?.openNow()
         dictation.ducking?.restoreNow()
     }
 

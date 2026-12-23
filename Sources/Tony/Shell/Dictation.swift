@@ -34,7 +34,14 @@ final class Dictation {
     private(set) var phase = Phase.idle {
         didSet {
             if phase != oldValue { onPhase?(phase) }
-            if (phase == .listening) != (oldValue == .listening) { phase == .listening ? ducking?.duck() : ducking?.restore() }
+            guard (phase == .listening) != (oldValue == .listening) else { return }
+            if phase == .listening {
+                gate?.close()
+                ducking?.duck()
+            } else {
+                gate?.open()
+                ducking?.restore()
+            }
         }
     }
     private(set) var handsFree = false
@@ -46,6 +53,7 @@ final class Dictation {
 
     @ObservationIgnored let mic = Mic()
     @ObservationIgnored let ducking: Ducking?
+    @ObservationIgnored let gate: Gate?
     @ObservationIgnored private(set) var hotkey: Hotkey!
     @ObservationIgnored var languages: Set<Language> = []
     @ObservationIgnored var onPhase: ((Phase) -> Void)?
@@ -68,9 +76,10 @@ final class Dictation {
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private let log = Logger(subsystem: "com.bestboyhq.tony", category: "dictation")
 
-    init(speech: Speech, ducking: Ducking? = Ducking()) {
+    init(speech: Speech, ducking: Ducking? = Ducking(), gate: Gate? = Gate()) {
         self.speech = speech
         self.ducking = ducking
+        self.gate = gate
         hotkey = Hotkey { [weak self] input in self?.handle(input) }
         mic.onInterrupted = { [weak self] in
             Task { @MainActor in self?.interrupted() }
@@ -290,7 +299,7 @@ final class Dictation {
     }
 
     /// The HUD as it is while the user has said `preview`, transcribing after key up, or gone: for
-    /// `Tony --transcribe -hud YES`, which has no mic, key, or paste, and no ducking.
+    /// `Tony --transcribe -hud YES`, which has no mic, key, or paste, and no ducking or gate.
     func show(_ preview: String, _ phase: Phase = .listening) {
         self.preview = preview
         self.phase = phase

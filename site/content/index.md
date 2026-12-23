@@ -28,7 +28,7 @@ See [Settings](/tony/docs/settings.md) to change the key.
 ## What happens to your words
 
 1. **Your key goes down.** Listening starts at once, so your first word counts.
-   Other audio fades out, so neither you nor the mic hears it.
+   Other audio fades out, so neither you nor the mic hears it, and a call you are in stops hearing you.
 2. **You speak.** Silero voice activity detection follows your voice, and Tony trims the silence around it, so a quiet room never turns into a phantom sentence.
    Tony transcribes in the background at each pause while you keep talking.
 3. **You let go.** Parakeet Ultra writes the text with punctuation and capitals.
@@ -37,7 +37,7 @@ See [Settings](/tony/docs/settings.md) to change the key.
 5. **It lands.** Tony puts the text on the clipboard and presses ⌘V, so one ⌘Z undoes the whole dictation.
 
 ```
-fn down → event tap → other audio fades, media pauses
+fn down → event tap → other audio fades, media pauses, other apps' mics mute
         → Core Audio, 16 kHz → Silero VAD
         → Parakeet Ultra and Parakeet CTC 110M on the Neural Engine
         → fillers out, fit to the cursor → clipboard → ⌘V
@@ -62,6 +62,8 @@ fn down → event tap → other audio fades, media pauses
   It never takes focus or a click from the app beneath it.
 - **Your music waits while you talk.** Other audio fades out the moment you press the key and back in after you let go.
   On macOS 15.4 and later, the song or video playing pauses once it's quiet and plays on from the same spot, and music you had off stays off.
+- **Your call doesn't hear you dictate.** While Tony listens, Discord, Zoom, and every other app with your mic open hear silence, and they hear you again when you let go.
+  You stay in the call, and if you had muted yourself, you stay muted.
 - **Your AirPods keep sounding good.** Tony prefers the built-in mic, since opening an AirPods mic drops your music to phone-call quality.
 - **Problems in plain words.** A closed lid, a muted mic, an app holding secure input, or a Tony moved while running gets one plain sentence and, where it helps, a button that fixes it.
 - **Plays by your settings.** Light and dark, Reduce Motion, Reduce Transparency, Increase Contrast, and VoiceOver, which hears when Tony listens, types, or cancels.
